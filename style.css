@@ -1,0 +1,173 @@
+:root {
+    --bg-color: #121824;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --accent-color: #00f2fe;
+    --btn-bg: #334155;
+    --btn-hover: #475569;
+}
+
+/* Variables pour le Mode Clair */
+body.light-theme {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #cbd5e1;
+    --accent-color: #0284c7;
+    --btn-bg: #e2e8f0;
+    --btn-hover: #cbd5e1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding-top: 60px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+/* Barre de contrôles */
+.controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.controls select, .controls button {
+    background: var(--btn-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.controls button:hover, .controls select:hover {
+    background: var(--btn-hover);
+}
+
+.todo-app {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--text-color);
+}
+
+.row button {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--btn-bg);
+    color: var(--text-color);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+ul li {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px 20px 14px 45px;
+    font-size: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    position: relative;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+ul li::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+}
+
+ul li.checked {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+ul li.checked::before {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'/%3E%3C/svg%3E");
+    background-size: 80%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+ul li span {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 24px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+ul li span:hover {
+    color: #ef4444;
+}
+
+.footer {
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}

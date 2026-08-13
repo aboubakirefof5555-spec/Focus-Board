@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Barre de contrôles en haut -->
+        <div class="controls">
+            <select id="lang-select">
+                <option value="fr">🇫🇷 FR</option>
+                <option value="en">🇬🇧 EN</option>
+            </select>
+            <button id="theme-toggle" aria-label="Changer le thème">🌙</button>
+        </div>
+
+        <div class="todo-app">
+            <h2 data-i18n="title">Focus Board</h2>
+            
+            <div class="row">
+                <input type="text" id="input-box" placeholder="Ajouter une nouvelle tâche" data-i18n-placeholder="placeholder">
+                <button onclick="addTask()">+</button>
+            </div>
+            
+            <ul id="list-container"></ul>
+            
+            <div class="footer">
+                <p class="remaining-text">
+                    <span data-i18n="remaining">Tâches en cours :</span> 
+                    <span id="task-count">0</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
